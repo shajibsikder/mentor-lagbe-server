@@ -2,6 +2,10 @@
 
 Express.js & MongoDB REST API powering **MentorLagbe (Smart Tuition & Mentorship Platform)**.
 
+## Live Deployment
+* **Live API URL:** https://mentor-lagbe-server-three-weld.vercel.app
+* **Frontend Client:** https://mentor-lagbe-client-rv6j.vercel.app
+
 ## Architecture (4 MongoDB Collections)
 1. `users` — User accounts, roles (`student` | `tutor` | `admin`), plans (`free` | `pro`), profile info, and saved tuition bookmarks.
 2. `tuitions` — Tuition batches created by Tutors, moderated by Admins (`pending` | `approved` | `rejected`), with student reviews.
