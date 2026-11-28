@@ -20,13 +20,13 @@ const sampleTuitions = [
     description:
       'Complete HSC Higher Math 1st & 2nd paper coverage with weekly model tests, CQ/MCQ problem solving, and board question analysis.',
     tutorName: 'Tanvir Ahmed',
-    tutorEmail: 'tutor@mentorlagbe.com',
+    tutorEmail: 'tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
     reviews: [
       {
         studentName: 'Nadia Islam',
-        studentEmail: 'student@mentorlagbe.com',
+        studentEmail: 'student@gmail.com',
         rating: 5,
         comment: 'Tanvir sir explains calculus concepts very clearly. My test scores improved a lot!',
       },
@@ -44,7 +44,7 @@ const sampleTuitions = [
     description:
       'Focused 1-on-1 and small-batch IELTS preparation covering Speaking mock interviews, Writing Task 1 & 2 feedback, and Reading strategies.',
     tutorName: 'Farhana Rahman',
-    tutorEmail: 'farhana.tutor@mentorlagbe.com',
+    tutorEmail: 'farhana.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -60,7 +60,7 @@ const sampleTuitions = [
     description:
       'Strong foundation in Physics with practical demonstrations, math problem solving, and chapter-wise assessments for SSC candidates.',
     tutorName: 'Tanvir Ahmed',
-    tutorEmail: 'tutor@mentorlagbe.com',
+    tutorEmail: 'tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -76,7 +76,7 @@ const sampleTuitions = [
     description:
       'Learn modern JavaScript, React, Next.js, and Express by building real-world projects with weekly code reviews and mentorship.',
     tutorName: 'Rafiqul Hasan',
-    tutorEmail: 'rafiq.tutor@mentorlagbe.com',
+    tutorEmail: 'rafiq.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -92,7 +92,7 @@ const sampleTuitions = [
     description:
       'Cambridge O-Level Chemistry (5070) topic-by-topic mastery with ATP paper practice and 10-year past paper solving.',
     tutorName: 'Farhana Rahman',
-    tutorEmail: 'farhana.tutor@mentorlagbe.com',
+    tutorEmail: 'farhana.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -108,7 +108,7 @@ const sampleTuitions = [
     description:
       'Personalized home and small-group mentoring for Class 8 students to build confidence in Algebra, Geometry, and General Science.',
     tutorName: 'Tanvir Ahmed',
-    tutorEmail: 'tutor@mentorlagbe.com',
+    tutorEmail: 'tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -124,7 +124,7 @@ const sampleTuitions = [
     description:
       'Master organic reaction mechanisms, conversions, and stoichiometry with printed lecture sheets and bi-weekly exams.',
     tutorName: 'Farhana Rahman',
-    tutorEmail: 'farhana.tutor@mentorlagbe.com',
+    tutorEmail: 'farhana.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -140,7 +140,7 @@ const sampleTuitions = [
     description:
       'Step-by-step Python fundamentals, OOP, and problem solving on LeetCode/Codeforces for university freshmen and beginners.',
     tutorName: 'Rafiqul Hasan',
-    tutorEmail: 'rafiq.tutor@mentorlagbe.com',
+    tutorEmail: 'rafiq.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -156,7 +156,7 @@ const sampleTuitions = [
     description:
       'Edexcel and Cambridge A-Level Physics tutoring with mark-scheme-focused structured answers and past paper drills.',
     tutorName: 'Tanvir Ahmed',
-    tutorEmail: 'tutor@mentorlagbe.com',
+    tutorEmail: 'tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -172,7 +172,7 @@ const sampleTuitions = [
     description:
       'Complete SSC English 1st & 2nd paper grammar rules, paragraph/essay writing techniques, and vocabulary building.',
     tutorName: 'Farhana Rahman',
-    tutorEmail: 'farhana.tutor@mentorlagbe.com',
+    tutorEmail: 'farhana.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -188,7 +188,7 @@ const sampleTuitions = [
     description:
       'Line-by-line textbook coverage of Botany & Zoology with diagram practice and MCQ speed tests for HSC and medical aspirants.',
     tutorName: 'Rafiqul Hasan',
-    tutorEmail: 'rafiq.tutor@mentorlagbe.com',
+    tutorEmail: 'rafiq.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -204,7 +204,7 @@ const sampleTuitions = [
     description:
       'Number systems, logic gates, HTML, C programming, and SQL database covered clearly with hands-on coding exercises.',
     tutorName: 'Rafiqul Hasan',
-    tutorEmail: 'rafiq.tutor@mentorlagbe.com',
+    tutorEmail: 'rafiq.tutor@gmail.com',
     approvalStatus: 'approved',
     isActive: true,
   },
@@ -223,7 +223,7 @@ async function seedDatabase() {
   await User.insertMany([
     {
       name: 'Admin MentorLagbe',
-      email: 'admin@mentorlagbe.com',
+      email: 'admin@gmail.com',
       password: adminPassword,
       role: 'admin',
       plan: 'pro',
@@ -233,7 +233,7 @@ async function seedDatabase() {
     },
     {
       name: 'Tanvir Ahmed',
-      email: 'tutor@mentorlagbe.com',
+      email: 'tutor@gmail.com',
       password: tutorPassword,
       role: 'tutor',
       plan: 'pro',
@@ -243,7 +243,7 @@ async function seedDatabase() {
     },
     {
       name: 'Farhana Rahman',
-      email: 'farhana.tutor@mentorlagbe.com',
+      email: 'farhana.tutor@gmail.com',
       password: tutorPassword,
       role: 'tutor',
       plan: 'free',
@@ -253,7 +253,7 @@ async function seedDatabase() {
     },
     {
       name: 'Rafiqul Hasan',
-      email: 'rafiq.tutor@mentorlagbe.com',
+      email: 'rafiq.tutor@gmail.com',
       password: tutorPassword,
       role: 'tutor',
       plan: 'pro',
@@ -263,7 +263,7 @@ async function seedDatabase() {
     },
     {
       name: 'Nadia Islam',
-      email: 'student@mentorlagbe.com',
+      email: 'student@gmail.com',
       password: studentPassword,
       role: 'student',
       plan: 'free',
@@ -287,7 +287,7 @@ async function seedDatabase() {
     bannerImage: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80',
     description: 'Intensive admission preparation for BUET, DU, and CKRUET aspirants.',
     tutorName: 'Tanvir Ahmed',
-    tutorEmail: 'tutor@mentorlagbe.com',
+    tutorEmail: 'tutor@gmail.com',
     approvalStatus: 'pending',
     isActive: true,
   });
@@ -301,7 +301,7 @@ async function seedDatabase() {
       monthlyFee: createdTuitions[0].monthlyFee,
       tutorEmail: createdTuitions[0].tutorEmail,
       studentName: 'Nadia Islam',
-      studentEmail: 'student@mentorlagbe.com',
+      studentEmail: 'student@gmail.com',
       studentPhone: '+880 1611-334455',
       preferredSchedule: 'Sun, Tue, Thu — 5:00 PM',
       studentNote: 'Looking forward to strengthening my Calculus fundamentals.',
@@ -314,7 +314,7 @@ async function seedDatabase() {
       monthlyFee: createdTuitions[1].monthlyFee,
       tutorEmail: createdTuitions[1].tutorEmail,
       studentName: 'Nadia Islam',
-      studentEmail: 'student@mentorlagbe.com',
+      studentEmail: 'student@gmail.com',
       studentPhone: '+880 1611-334455',
       preferredSchedule: 'Fri, Sat — 8:00 PM',
       studentNote: 'Targeting IELTS 7.5 within 3 months.',
@@ -324,7 +324,7 @@ async function seedDatabase() {
 
   // Sample payment record for Admin transactions view
   await Payment.create({
-    userEmail: 'tutor@mentorlagbe.com',
+    userEmail: 'tutor@gmail.com',
     userName: 'Tanvir Ahmed',
     userRole: 'tutor',
     planName: 'Pro Tutor Plan',
