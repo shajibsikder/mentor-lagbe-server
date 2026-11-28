@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "verify": "node src/verifySetup.js"
   },
   "keywords": ["edtech", "tuition", "express", "mongodb", "jwt", "stripe"],
   "author": "Shajib Sikder",
