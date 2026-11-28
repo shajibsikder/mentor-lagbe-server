@@ -106,4 +106,43 @@ router.post('/verify-session', verifyToken, async (req, res) => {
   }
 });
 
+// POST /api/payments/webhook - Stripe Webhook handler
+router.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+  try {
+    const stripe = getStripe();
+    const sig = req.headers['stripe-signature'];
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+    if (!stripe || !webhookSecret || !sig) {
+      return res.status(400).json({ message: 'Webhook configuration missing' });
+    }
+
+    const event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+    if (event.type === 'checkout.session.completed') {
+      const session = event.data.object;
+      const existing = await Payment.findOne({ stripeSessionId: session.id });
+      if (!existing && session.metadata?.userEmail) {
+        await Payment.create({
+          userEmail: session.metadata.userEmail,
+          userName: session.metadata.userName || 'MentorLagbe User',
+          userRole: session.metadata.userRole || 'student',
+          planName: session.metadata.planName || 'Pro Plan',
+          amount: Number(session.metadata.amount || session.amount_total / 100),
+          currency: (session.currency || 'usd').toUpperCase(),
+          transactionId: session.payment_intent || session.id,
+          stripeSessionId: session.id,
+          paymentStatus: 'paid',
+        });
+        await User.findOneAndUpdate(
+          { email: session.metadata.userEmail.toLowerCase() },
+          { plan: 'pro' }
+        );
+      }
+    }
+    res.json({ received: true });
+  } catch (error) {
+    res.status(400).json({ message: `Webhook Error: ${error.message}` });
+  }
+});
+
 module.exports = router;
