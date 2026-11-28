@@ -113,4 +113,81 @@ router.patch('/profile', verifyToken, async (req, res) => {
   }
 });
 
+// GET /api/auth/google - Initiate Google OAuth 2.0 flow
+router.get('/google', (req, res) => {
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const serverUrl = process.env.SERVER_URL || 'http://localhost:5000';
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:3000';
+
+  if (!clientId) {
+    return res.redirect(`${clientUrl}/sign-in?error=google_not_configured`);
+  }
+
+  const redirectUri = `${serverUrl}/api/auth/google/callback`;
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: 'code',
+    scope: 'openid email profile',
+    access_type: 'offline',
+    prompt: 'select_account',
+  });
+
+  res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+});
+
+// GET /api/auth/google/callback - Handle Google OAuth 2.0 callback
+router.get('/google/callback', async (req, res) => {
+  const { code } = req.query;
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:3000';
+  const serverUrl = process.env.SERVER_URL || 'http://localhost:5000';
+
+  if (!code || !process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
+    return res.redirect(`${clientUrl}/sign-in?error=google_auth_failed`);
+  }
+
+  try {
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code: String(code),
+        client_id: process.env.GOOGLE_CLIENT_ID,
+        client_secret: process.env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${serverUrl}/api/auth/google/callback`,
+        grant_type: 'authorization_code',
+      }),
+    });
+
+    const tokenData = await tokenRes.json();
+    if (!tokenData.access_token) {
+      return res.redirect(`${clientUrl}/sign-in?error=google_token_failed`);
+    }
+
+    const profileRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+      headers: { Authorization: `Bearer ${tokenData.access_token}` },
+    });
+    const profile = await profileRes.json();
+
+    let user = await User.findOne({ email: profile.email.toLowerCase() });
+    if (!user) {
+      const randomPassword = await bcrypt.hash(Math.random().toString(36) + Date.now(), 10);
+      user = await User.create({
+        name: profile.name || 'Google User',
+        email: profile.email.toLowerCase(),
+        password: randomPassword,
+        image: profile.picture || undefined,
+        role: 'student',
+        plan: 'free',
+      });
+    }
+
+    const jwtToken = signToken(user);
+    res.redirect(`${clientUrl}/auth/google-callback?token=${encodeURIComponent(jwtToken)}`);
+  } catch (error) {
+    console.error('Google OAuth error:', error);
+    res.redirect(`${clientUrl}/sign-in?error=google_auth_failed`);
+  }
+});
+
 module.exports = router;
