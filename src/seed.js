@@ -14,7 +14,7 @@ const sampleTuitions = [
     classLevel: 'HSC / Class 11-12',
     mode: 'Offline',
     location: 'Dhanmondi, Dhaka',
-    monthlyFee: 4500,
+    monthlyFee: 45,
     daysPerWeek: 4,
     bannerImage: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80',
     description:
@@ -38,7 +38,7 @@ const sampleTuitions = [
     classLevel: 'IELTS / University',
     mode: 'Online',
     location: 'Zoom / Google Meet',
-    monthlyFee: 6000,
+    monthlyFee: 60,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80',
     description:
@@ -54,7 +54,7 @@ const sampleTuitions = [
     classLevel: 'SSC / Class 9-10',
     mode: 'Offline',
     location: 'Uttara Sector 7, Dhaka',
-    monthlyFee: 3500,
+    monthlyFee: 35,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=800&q=80',
     description:
@@ -70,7 +70,7 @@ const sampleTuitions = [
     classLevel: 'University / Beginner',
     mode: 'Online',
     location: 'Live Online + Discord',
-    monthlyFee: 5500,
+    monthlyFee: 55,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80',
     description:
@@ -86,7 +86,7 @@ const sampleTuitions = [
     classLevel: 'O-Level',
     mode: 'Online',
     location: 'Online Live Class',
-    monthlyFee: 5000,
+    monthlyFee: 50,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80',
     description:
@@ -102,7 +102,7 @@ const sampleTuitions = [
     classLevel: 'Class 6-8',
     mode: 'Offline',
     location: 'Mirpur 10, Dhaka',
-    monthlyFee: 3000,
+    monthlyFee: 30,
     daysPerWeek: 4,
     bannerImage: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80',
     description:
@@ -118,7 +118,7 @@ const sampleTuitions = [
     classLevel: 'HSC / Class 11-12',
     mode: 'Offline',
     location: 'Banani, Dhaka',
-    monthlyFee: 4800,
+    monthlyFee: 48,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=800&q=80',
     description:
@@ -134,7 +134,7 @@ const sampleTuitions = [
     classLevel: 'University / Beginner',
     mode: 'Online',
     location: 'Google Meet',
-    monthlyFee: 4000,
+    monthlyFee: 40,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80',
     description:
@@ -150,7 +150,7 @@ const sampleTuitions = [
     classLevel: 'A-Level',
     mode: 'Online',
     location: 'Zoom Interactive Whiteboard',
-    monthlyFee: 6500,
+    monthlyFee: 65,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80',
     description:
@@ -166,7 +166,7 @@ const sampleTuitions = [
     classLevel: 'SSC / Class 9-10',
     mode: 'Offline',
     location: 'Bashundhara R/A, Dhaka',
-    monthlyFee: 3200,
+    monthlyFee: 32,
     daysPerWeek: 3,
     bannerImage: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80',
     description:
@@ -182,7 +182,7 @@ const sampleTuitions = [
     classLevel: 'HSC / Class 11-12',
     mode: 'Offline',
     location: 'Farmgate, Dhaka',
-    monthlyFee: 4500,
+    monthlyFee: 45,
     daysPerWeek: 4,
     bannerImage: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=800&q=80',
     description:
@@ -198,7 +198,7 @@ const sampleTuitions = [
     classLevel: 'HSC / Class 11-12',
     mode: 'Online',
     location: 'Live Online Class',
-    monthlyFee: 2800,
+    monthlyFee: 28,
     daysPerWeek: 2,
     bannerImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',
     description:
@@ -282,7 +282,7 @@ async function seedDatabase() {
     classLevel: 'Admission',
     mode: 'Online',
     location: 'Live Zoom',
-    monthlyFee: 5000,
+    monthlyFee: 50,
     daysPerWeek: 4,
     bannerImage: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80',
     description: 'Intensive admission preparation for BUET, DU, and CKRUET aspirants.',

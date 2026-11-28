@@ -6,15 +6,78 @@ const { verifyToken, verifyTutor, verifyStudent } = require('../middlewares/auth
 
 const router = express.Router();
 
-// GET /api/tuitions/featured - 6 latest approved & active tuitions
+// GET /api/tuitions/featured - 8 latest approved & active tuitions (2 rows of 4)
 router.get('/featured', async (req, res) => {
   try {
     const tuitions = await Tuition.find({ approvalStatus: 'approved', isActive: true })
       .sort({ createdAt: -1 })
-      .limit(6);
+      .limit(8);
     res.json({ tuitions });
   } catch (error) {
     res.status(500).json({ message: 'Failed to fetch featured tuitions' });
+  }
+});
+
+// GET /api/tuitions/home-summary - Live DB categories, platform stats & student reviews
+router.get('/home-summary', async (req, res) => {
+  try {
+    const [studentsCount, tutorsCount, coursesCount, subjectCounts, rawReviews] = await Promise.all([
+      User.countDocuments({ role: 'student' }),
+      User.countDocuments({ role: 'tutor' }),
+      Tuition.countDocuments({ approvalStatus: 'approved', isActive: true }),
+      Tuition.aggregate([
+        { $match: { approvalStatus: 'approved', isActive: true } },
+        { $group: { _id: '$subject', count: { $sum: 1 } } },
+        { $sort: { count: -1, _id: 1 } },
+      ]),
+      Tuition.aggregate([
+        { $match: { approvalStatus: 'approved', isActive: true, 'reviews.0': { $exists: true } } },
+        { $unwind: '$reviews' },
+        { $sort: { 'reviews.createdAt': -1 } },
+        { $limit: 12 },
+        {
+          $project: {
+            _id: '$reviews._id',
+            tuitionTitle: '$title',
+            subject: '$subject',
+            studentName: '$reviews.studentName',
+            studentEmail: '$reviews.studentEmail',
+            rating: '$reviews.rating',
+            comment: '$reviews.comment',
+          },
+        },
+      ]),
+    ]);
+
+    const reviewerEmails = [...new Set(rawReviews.map((r) => r.studentEmail).filter(Boolean))];
+    const reviewers = await User.find({ email: { $in: reviewerEmails } }).select('email image');
+    const avatarMap = new Map(reviewers.map((u) => [u.email, u.image]));
+
+    const testimonials = rawReviews.map((r) => ({
+      id: String(r._id),
+      name: r.studentName,
+      role: `${r.subject} Student`,
+      quote: r.comment,
+      rating: r.rating || 5,
+      avatar: avatarMap.get(r.studentEmail) || '',
+    }));
+
+    const categories = subjectCounts.map((s) => ({
+      name: s._id,
+      count: s.count,
+    }));
+
+    res.json({
+      categories,
+      stats: {
+        students: studentsCount,
+        tutors: tutorsCount,
+        courses: coursesCount,
+      },
+      testimonials,
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to fetch home summary' });
   }
 });
 
